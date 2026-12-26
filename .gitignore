@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+.DS_Store

@@ -1,0 +1,9 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/node.tsbuildinfo",
+    "lib": ["ESNext", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["*.config.ts", "e2e/**/*.ts"]
+}
