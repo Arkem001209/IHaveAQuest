@@ -1,0 +1,10 @@
+/* Placeholder look. The real design replaces this. */
+:root {
+  color: #f7f1ff;
+  background: #2b2350;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
