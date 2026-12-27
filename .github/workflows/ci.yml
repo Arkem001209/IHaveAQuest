@@ -100,3 +100,32 @@ jobs:
           name: playwright-report
           path: frontend/playwright-report
           if-no-files-found: ignore
+
+  deploy:
+    name: Deploy
+    needs: container
+    # Stays skipped until the APP_URL variable exists. See docs/deploying.md.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.APP_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: ${{ vars.APP_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      # The old version is still running at this point, so each migration must also work with it.
+      - name: Update the database
+        if: hashFiles('backend/alembic.ini') != ''
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: uv run --locked --no-dev alembic upgrade head
+      - name: Deploy and wait for the new version
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          APP_URL: ${{ vars.APP_URL }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: .github/scripts/deploy.sh

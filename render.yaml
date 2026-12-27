@@ -1,0 +1,19 @@
+# Render reads this file to create the web service.
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: ihaveaquest
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /api/health
+    # GitHub Actions starts each deploy, after the checks pass and the database is updated.
+    autoDeployTrigger: "off"
+    envVars:
+      # Render asks for these once, when the service is created, and keeps them out of the repository.
+      - key: DATABASE_URL
+        sync: false
+      # The first person to sign up has to enter this. Use at least 12 characters.
+      - key: SETUP_CODE
+        sync: false
