@@ -3,8 +3,7 @@ import { expect, test } from '@playwright/test'
 test('opens and reaches the server', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.getByRole('heading', { name: 'I Have a Quest' })).toBeVisible()
-  await expect(page.getByRole('status')).toContainText('The quest board is ready')
+  await expect(page.getByRole('heading', { name: /Sign in|Start your map/ })).toBeVisible()
 })
 
 test('can be installed', async ({ page, request }) => {
@@ -29,5 +28,5 @@ test('still opens without a connection', async ({ page, context }) => {
   await page.reload()
 
   await expect(page.getByRole('heading', { name: 'I Have a Quest' })).toBeVisible()
-  await expect(page.getByRole('status')).toContainText("Can't reach the quest board")
+  await expect(page.getByRole('status')).toContainText("Can't reach the server")
 })

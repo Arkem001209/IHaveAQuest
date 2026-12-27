@@ -27,6 +27,7 @@ export default defineConfig({
       workbox: {
         // The API must always be reached over the network, never answered with the app shell.
         navigateFallbackDenylist: [/^\/api\//],
+        globPatterns: ['**/*.{js,mjs,css,html,woff2}'],
       },
     }),
   ],
