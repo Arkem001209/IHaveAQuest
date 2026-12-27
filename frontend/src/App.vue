@@ -38,7 +38,9 @@ async function start() {
 
 watch(
   () => session.me?.user.id,
-  (id, before) => {
+  async (id, before) => {
+    // Before the first screen opens, the route doesn't say yet where the app is.
+    await router.isReady()
     if (!id) {
       store.clear()
       if (!route.meta.open) router.replace('/sign-in')

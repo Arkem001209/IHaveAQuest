@@ -94,7 +94,8 @@ function drop(tapped: Point) {
 function pick(saved: Place) {
   pin.value = null
   place.value = saved
-  town.value?.goTo(saved)
+  // Below the place buttons, which would hide the pin.
+  town.value?.goTo(saved, [0, 60])
 }
 
 function clear() {
@@ -332,6 +333,7 @@ async function submit() {
 }
 
 .sheet:first-child {
+  border-top: 0;
   padding-top: var(--top);
 }
 

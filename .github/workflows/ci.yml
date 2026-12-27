@@ -18,6 +18,17 @@ jobs:
     name: Backend
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      database:
+        # The same version as the real one on Neon.
+        image: postgres:18
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
+    env:
+      TEST_DATABASE_URL: postgresql://postgres@localhost:5432/postgres
     defaults:
       run:
         working-directory: backend
@@ -33,6 +44,11 @@ jobs:
         run: uv run ruff format --check
       - name: Tests
         run: uv run pytest
+      # The tests have just run every migration, so any difference left is a missing one.
+      - name: Migrations match the models
+        env:
+          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+        run: uv run alembic check
 
   frontend:
     name: Frontend
@@ -63,6 +79,18 @@ jobs:
     needs: [backend, frontend]
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      database:
+        # The same version as the real one on Neon.
+        image: postgres:18
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://postgres@localhost:5432/postgres
+      SETUP_CODE: a-setup-code-for-tests
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
@@ -73,9 +101,16 @@ jobs:
           tags: ihaveaquest:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Create the tables
+        working-directory: backend
+        run: uv run --locked --no-dev alembic upgrade head
       - name: Start the container
         run: |
-          docker run --detach --name quest --publish 8000:8000 ihaveaquest:ci
+          docker run --detach --name quest --network host \
+            --env DATABASE_URL --env SETUP_CODE ihaveaquest:ci
           curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-all-errors \
             http://localhost:8000/api/health
       - uses: actions/setup-node@v7

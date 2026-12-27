@@ -147,15 +147,23 @@ const QUEST_SCENE: Rect[] = [
 
 // The first match wins, so the more particular words come first.
 const PICTURES: [RegExp, Glyph, string][] = [
-  [/parcel|package|post|deliver|mail|collect/, 'parcel', 'parcel'],
-  [/\b(book|books|library|read)\b(?! (a|the|our|us|in)\b)/, 'books', 'books'],
-  [/flight|plane|airport|holiday|trip|travel|weekend away|hotel/, 'plane', 'plane'],
-  [/film|movie|cinema|watch|tv|show/, 'film', 'film'],
-  [/picnic|park|garden|beach|walk|hike|plant/, 'picnic', 'picnic'],
-  [/fix|repair|build|hang|shelf|screw|paint|assemble|drill/, 'fix', 'shelf'],
-  [/bin|bins|rubbish|trash|recycl|clean|tidy|vacuum|laundry|wash|mop|dishes/, 'chore', 'bins'],
-  [/cook|dinner|lunch|breakfast|bake|make|recipe|pasta|carbonara|cake/, 'cook', 'cook'],
-  [/get|buy|milk|bread|shop|grocer|supermarket|pick up|food|coffee/, 'fetch', 'milk'],
+  [/\b(parcel|package|post|deliver\w*|mail|collect)\b/, 'parcel', 'parcel'],
+  [/\b(books?|library|read)\b(?! (a|the|our|us|in)\b)/, 'books', 'books'],
+  [/\b(flights?|planes?|airport|holiday|trip|travel|weekend away|hotel)\b/, 'plane', 'plane'],
+  [/\b(films?|movies?|cinema|watch|tv|show)\b/, 'film', 'film'],
+  [/\b(picnic|park|garden|beach|walk|hike|plants?)\b/, 'picnic', 'picnic'],
+  [/\b(fix|repair|build|hang|shelf|shelves|screw|paint|assemble|drill)\b/, 'fix', 'shelf'],
+  [
+    /\b(bins?|rubbish|trash|recycling|clean|tidy|vacuum|laundry|wash|mop|dishes)\b/,
+    'chore',
+    'bins',
+  ],
+  [/\b(cook|dinner|lunch|breakfast|bake|make|recipe|pasta|carbonara|cake)\b/, 'cook', 'cook'],
+  [
+    /\b(get|buy|milk|bread|shops?|shopping|grocer\w*|supermarket|pick up|food|coffee)\b/,
+    'fetch',
+    'milk',
+  ],
 ]
 
 /** Picks a quest's icon and picture from the words in its title. */

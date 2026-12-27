@@ -30,8 +30,9 @@ export function dayName(date: string, today: string): string {
   if (days === 1) return 'tomorrow'
   if (days === -1) return 'yesterday'
   if (Math.abs(days) < 7) return weekday(date)
-  const sameYear = date.slice(0, 4) === today.slice(0, 4)
-  return format(date, { day: 'numeric', month: 'long', year: sameYear ? undefined : 'numeric' })
+  // Close to New Year, "3 January" is clear without the year.
+  const year = Math.abs(days) < 300 ? undefined : 'numeric'
+  return format(date, { day: 'numeric', month: 'long', year })
 }
 
 export function clockTime(time: string): string {

@@ -48,6 +48,12 @@ const hint = computed(() => {
   return ''
 })
 
+/** Why it came back, so the asker needn't look for it. */
+const refusal = computed(() => {
+  if (quest.value?.status !== 'declined') return undefined
+  return history.value.filter(({ action }) => action === 'decline' || action === 'hand_back').at(-1)
+})
+
 const changeText = (change: NonNullable<Quest['change']>) => {
   const who = change.asked_by_id === session.user.id ? 'You' : partner.value
   return `${who} asked to ${change.kind === 'cancel' ? 'cancel this' : 'change this'}`
@@ -92,6 +98,10 @@ const changeText = (change: NonNullable<Quest['change']>) => {
         </div>
       </dl>
 
+      <div v-if="refusal?.reason" class="panel waiting">
+        <strong>{{ eventText(refusal, session.nameOf(refusal.actor_id)) }}</strong>
+        <p>“{{ refusal.reason }}”</p>
+      </div>
       <div v-if="quest.change" class="panel waiting">
         <strong>{{ changeText(quest.change) }}</strong>
         <p v-if="quest.change.reason">“{{ quest.change.reason }}”</p>
