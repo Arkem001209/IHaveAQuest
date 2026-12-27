@@ -45,9 +45,3 @@ cd frontend
 npx playwright install chromium
 npm run test:e2e
 ```
-
-GitHub Actions runs all of these on every pull request. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
-
-## Secrets
-
-This repository is public. Never commit passwords, keys or database addresses. Files named `.env` are ignored by git.
